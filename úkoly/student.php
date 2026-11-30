@@ -7,10 +7,11 @@
 <body>
 
 <?php
-/* 
-  Víceřádkový komentář:
-  Tento skript slouží k procvičení základů PHP – vytváření proměnných,
-  práce s datovými typy, výpisu do HTML struktury a použití funkce var_dump().
+/*
+  Úkol – Můj studentský profil
+  Vytvořte proměnné pro jméno a příjmení, věk, třídu, výšku, status studenta
+  a oblíbený programovací jazyk. Použijte různé datové typy, vypište hodnoty
+  do HTML a pomocí var_dump() zobrazte jejich datové typy.
 */
 
 // 1. Vytvoření proměnných s různými datovými typy
@@ -19,7 +20,7 @@ $vek = 16;                          // int (celé číslo)
 $trida = "2.IT";                    // string (řetězec)
 $vyska = 1.86;                      // float (desetinné číslo)
 $jeStudent = true;                  // bool (pravdivostní hodnota)
-$oblibenyJazyk = "PHP";             // string (řetězec
+$oblibenyJazyk = "PHP";             // string (řetězecw
 ?>
 
 <h1>Můj studentský profil</h1>
