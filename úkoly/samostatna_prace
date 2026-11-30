@@ -29,40 +29,42 @@ foreach ($points as $score) {
 }
 
 $average = $studentCount > 0 ? $sum / $studentCount : 0;
-?>
-<!DOCTYPE html>
-<html lang="cs">
-<head>
-	<meta charset="UTF-8">
-	<title>Výsledky písemného testu</title>
-</head>
-<body>
-	<!-- Část A – Základní údaje -->
-	<h2>Část A – Základní údaje</h2>
-	<p>Počet žáků: <?= $studentCount ?></p>
-	<p>Maximum testu: <?= $maximumPossible ?> bodů</p>
-	<p>Hranice úspěšnosti: <?= $passThreshold ?> bodů</p>
 
-	<!-- Část B – Seznam výsledků -->
-	<h2>Část B – Seznam výsledků</h2>
-	<ol>
-		<?php foreach ($points as $index => $score): ?>
-			<li>Žák <?= $index + 1 ?>: <?= $score ?> bodů</li>
-		<?php endforeach; ?>
-	</ol>
+echo "<!DOCTYPE html>\n";
+echo "<html lang=\"cs\">\n";
+echo "<head>\n";
+echo "    <meta charset=\"UTF-8\">\n";
+echo "    <title>Výsledky písemného testu</title>\n";
+echo "</head>\n";
+echo "<body>\n";
 
-	<!-- Část C – Součet a průměr -->
-	<h2>Část C – Součet a průměr</h2>
-	<p>Součet bodů: <?= $sum ?></p>
-	<p>Průměr: <?= number_format($average, 2, ',', ' ') ?> bodů</p>
+// Část A – Základní údaje
+echo "<h2>Část A – Základní údaje</h2>\n";
+echo "<p>Počet žáků: " . $studentCount . "</p>\n";
+echo "<p>Maximum testu: " . $maximumPossible . " bodů</p>\n";
+echo "<p>Hranice úspěšnosti: " . $passThreshold . " bodů</p>\n";
 
-	<!-- Část D – Úspěšnost žáků -->
-	<h2>Část D – Úspěšnost žáků</h2>
-	<p>Úspěšní žáci: <?= $successfulCount ?> z <?= $studentCount ?></p>
+// Část B – Seznam výsledků
+echo "<h2>Část B – Seznam výsledků</h2>\n";
+echo "<ol>\n";
+foreach ($points as $index => $score) {
+	echo "    <li>Žák " . ($index + 1) . ": " . $score . " bodů</li>\n";
+}
+echo "</ol>\n";
 
-	<!-- Část E – Výborní a maximum -->
-	<h2>Část E – Výborní a maximum</h2>
-	<p>Výborní žáci (alespoň <?= $excellentThreshold ?> bodů): <?= $excellentCount ?></p>
-	<p>Nejvyšší dosažený počet bodů: <?= $highestScore ?></p>
-</body>
-</html>
+// Část C – Součet a průměr
+echo "<h2>Část C – Součet a průměr</h2>\n";
+echo "<p>Součet bodů: " . $sum . "</p>\n";
+echo "<p>Průměr: " . number_format($average, 2, ',', ' ') . " bodů</p>\n";
+
+// Část D – Úspěšnost žáků
+echo "<h2>Část D – Úspěšnost žáků</h2>\n";
+echo "<p>Úspěšní žáci: " . $successfulCount . " z " . $studentCount . "</p>\n";
+
+// Část E – Výborní a maximum
+echo "<h2>Část E – Výborní a maximum</h2>\n";
+echo "<p>Výborní žáci (alespoň " . $excellentThreshold . " bodů): " . $excellentCount . "</p>\n";
+echo "<p>Nejvyšší dosažený počet bodů: " . $highestScore . "</p>\n";
+
+echo "</body>\n";
+echo "</html>\n";
