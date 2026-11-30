@@ -1,0 +1,68 @@
+<?php
+
+$points = [18, 24, 12, 30, 27, 9, 21, 15];
+$maximumPossible = 30;
+$passThreshold = 15;
+$excellentThreshold = 27;
+
+$studentCount = count($points);
+
+$sum = 0;
+$highestScore = 0;
+$successfulCount = 0;
+$excellentCount = 0;
+
+foreach ($points as $score) {
+	$sum += $score;
+
+	if ($score > $highestScore) {
+		$highestScore = $score;
+	}
+
+	if ($score >= $passThreshold) {
+		$successfulCount++;
+	}
+
+	if ($score >= $excellentThreshold) {
+		$excellentCount++;
+	}
+}
+
+$average = $studentCount > 0 ? $sum / $studentCount : 0;
+?>
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+	<meta charset="UTF-8">
+	<title>Výsledky písemného testu</title>
+</head>
+<body>
+	<!-- Část A – Základní údaje -->
+	<h2>Část A – Základní údaje</h2>
+	<p>Počet žáků: <?= $studentCount ?></p>
+	<p>Maximum testu: <?= $maximumPossible ?> bodů</p>
+	<p>Hranice úspěšnosti: <?= $passThreshold ?> bodů</p>
+
+	<!-- Část B – Seznam výsledků -->
+	<h2>Část B – Seznam výsledků</h2>
+	<ol>
+		<?php foreach ($points as $index => $score): ?>
+			<li>Žák <?= $index + 1 ?>: <?= $score ?> bodů</li>
+		<?php endforeach; ?>
+	</ol>
+
+	<!-- Část C – Součet a průměr -->
+	<h2>Část C – Součet a průměr</h2>
+	<p>Součet bodů: <?= $sum ?></p>
+	<p>Průměr: <?= number_format($average, 2, ',', ' ') ?> bodů</p>
+
+	<!-- Část D – Úspěšnost žáků -->
+	<h2>Část D – Úspěšnost žáků</h2>
+	<p>Úspěšní žáci: <?= $successfulCount ?> z <?= $studentCount ?></p>
+
+	<!-- Část E – Výborní a maximum -->
+	<h2>Část E – Výborní a maximum</h2>
+	<p>Výborní žáci (alespoň <?= $excellentThreshold ?> bodů): <?= $excellentCount ?></p>
+	<p>Nejvyšší dosažený počet bodů: <?= $highestScore ?></p>
+</body>
+</html>
