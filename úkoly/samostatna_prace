@@ -68,3 +68,4 @@ echo "<p>Nejvyšší dosažený počet bodů: " . $highestScore . "</p>\n";
 
 echo "</body>\n";
 echo "</html>\n";
+?>
